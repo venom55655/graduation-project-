@@ -1,19 +1,31 @@
-# Smart Secure Campus - Backend/Frontend Integration TODO
+# Socket System Fixes - Live Progress
+Status: ✅ Backend → Frontend real-time logs/alerts/denied status
 
-## Current Task: Link Backend with Frontend for Face Recognition Access Control Dashboard
+## Steps (5/5 Complete)
 
-### Steps:
-- [x] 1. Fix backend syntax error in accessEvent.service.js (malformed quotes) - no error on startup
-- [x] 2. Test backend startup: cd smart-access-backend && npm install && npm run dev - SUCCESS on port 3000
-- [ ] 3. Create/update .env files (backend PORT=5000, MONGODB_URI if needed)
-- [ ] 4. Update frontend src/lib/api.ts: baseURL='http://localhost:5000/api'
-- [ ] 5. Fix SocketProvider: direct io('http://localhost:5000')
-- [ ] 6. Integrate auth: backend JWT login, update src/lib/auth.ts & login/page.tsx
-- [ ] 7. Remove mock API routes (/app/api/alerts etc.), hooks now hit backend directly
-- [ ] 8. Add auth guard to dashboard/layout.tsx
-- [ ] 9. Update backend TODO.md, seed DB
-- [ ] 10. Test full: backend+AI worker+frontend, live data/real-time
-- [ ] 11. Polish types, error handling
+- [x] **Step 1**: Delete fake frontend socket: `smart-main/src/app/api/socket/route.ts`  
+- [x] **Step 2**: Update `SocketProvider.tsx` → connect `http://localhost:3000`  
+- [x] **Step 3**: Backend `sockets/socket.js` → ensure `'logs'` room join + logs  
+- [x] **Step 4**: Services emit → `io.emit()` (no rooms needed)  
+- [x] **Step 5**: Alerts page → `useSocket().alerts` (no more mock)  
 
-**Backend Port Assumption: 5000 (confirm .env)** 
-**Frontend Port: 3000**
+## Test Commands
+```
+# Backend
+cd smart-access-backend && npm run dev
+
+# Frontend  
+cd smart-main && npm run dev
+
+# Test denied access
+curl -X POST http://localhost:3000/api/access-event -H "Content-Type: application/json" -d '{"method":"face","deviceId":"door1"}'
+
+# Check /dashboard/logs → Live denied log + alert
+```
+
+## Status Check
+- [ ] Backend running (port 3000)
+- [ ] Frontend running (port 3001+)
+- [ ] Browser console: "Socket connected" + "LOG:"/"ALERT:" on denied
+- [ ] Logs page shows real-time denied entry
+- [ ] Alerts page shows denied alerts

@@ -21,7 +21,7 @@ export function SocketProvider({ children }: { children: ReactNode }) {
   const [unreadNotifications, setUnreadNotifications] = useState(0);
 
   useEffect(() => {
-    const socketInstance = io('/api/socket'); // Connect to our API route
+    const socketInstance = io('http://localhost:3000');
 
     socketInstance.on('connect', () => {
       console.log('Socket connected');

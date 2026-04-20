@@ -1,71 +1,66 @@
 "use client";
 
-import { useQuery } from "@tanstack/react-query";
 import { Badge } from "@/components/ui/badge";
 import { DataTable } from "@/components/ui/data-table";
 import { useSocket } from "@/context/SocketProvider";
-import { makeAlerts } from "@/lib/mock";
 import { Alert } from "@/types/api";
 import { format } from "date-fns";
-import { AlertCircle, Clock, MapPin } from "lucide-react";
+import { MapPin } from "lucide-react";
 
 const columns = [
   {
-    accessorKey: "title",
+    accessorKey: "message || type || title",
     header: "Alert",
-    cell: ({ row }: { row: { original: Alert } }) => (
-      <div className="font-medium">{row.original.title}</div>
+    cell: ({ row }: { row: { original: any } }) => (
+      <div className="font-medium max-w-md truncate">{row.original.message || row.original.type || row.original.title || 'Alert'}</div>
     ),
   },
   {
     accessorKey: "severity",
     header: "Severity",
-    cell: ({ row }: { row: { original: Alert } }) => {
+    cell: ({ row }: { row: { original: any } }) => {
       const severity = row.original.severity;
       return (
-        <Badge variant={severity === "critical" ? "destructive" : severity === "warning" ? "secondary" : "default"}>
-          {severity.toUpperCase()}
+        <Badge variant={severity === "high" || severity === "critical" ? "destructive" : severity === "medium" || severity === "warning" ? "secondary" : "default"}>
+          {severity?.toUpperCase()}
         </Badge>
       );
     },
   },
   {
-    accessorKey: "location",
+    accessorKey: "gateName || location",
     header: "Location",
-    cell: ({ row }: { row: { original: Alert } }) => (
+    cell: ({ row }: { row: { original: any } }) => (
       <div className="flex items-center">
         <MapPin className="mr-1 h-4 w-4" />
-        {row.original.location}
+        {row.original.gateName || row.original.location || 'Campus'}
       </div>
     ),
   },
   {
-    accessorKey: "createdAt",
+    accessorKey: "timestamp",
     header: "Time",
-    cell: ({ row }: { row: { original: Alert } }) => format(new Date(row.original.createdAt), "HH:mm"),
+    cell: ({ row }: { row: { original: any } }) => format(new Date(row.original.timestamp || row.original.createdAt), "HH:mm"),
   },
   {
-    accessorKey: "source",
-    header: "Source",
+    accessorKey: "userId",
+    header: "User",
   },
 ];
 
 export default function AlertsPage() {
-  const alertsQuery = useQuery({
-    queryKey: ["alerts"],
-    queryFn: makeAlerts,
-    refetchInterval: 8000,
-  });
+  const { alerts, isConnected } = useSocket();
 
   return (
     <div className="space-y-4 p-6">
       <div>
         <h1 className="text-3xl font-bold tracking-tight">Security Alerts</h1>
-        <p className="text-muted-foreground">Current and recent alerts across campus</p>
+        <p className="text-muted-foreground">Live alerts via WebSocket {isConnected ? '(LIVE)' : '(Disconnected)'}</p>
       </div>
       <DataTable
         columns={columns}
-        data={alertsQuery.data || []}
+        data={alerts}
+        isLoading={!isConnected || alerts.length === 0}
       />
     </div>
   );

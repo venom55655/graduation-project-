@@ -31,9 +31,7 @@ export default function LoginPage() {
     }
 
     try {
-      // Mock delay
-      await new Promise(resolve => setTimeout(resolve, 800));
-      login(email);
+      await login(email, password);
       router.push("/dashboard");
     } catch (err) {
       setError("Login failed. Please try again.");

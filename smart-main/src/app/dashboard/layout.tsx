@@ -1,3 +1,8 @@
+"use client";
+
+import { useAuth } from "@/hooks/use-auth";
+import { useRouter } from "next/navigation";
+import { useEffect } from "react";
 import { ReactNode } from "react";
 import { Button } from "@/components/ui/button";
 import { Sheet, SheetContent, SheetTrigger } from "@/components/ui/sheet";
@@ -7,6 +12,19 @@ import { Topbar } from "@/components/dashboard/topbar";
 import { SocketProvider } from "@/context/SocketProvider";
 
 export default function DashboardLayout({ children }: { children: ReactNode }) {
+  const { isAuthed } = useAuth();
+  const router = useRouter();
+
+  useEffect(() => {
+    if (!isAuthed) {
+      router.push('/login');
+    }
+  }, [isAuthed, router]);
+
+  if (!isAuthed) {
+    return null;
+  }
+
   return (
     <SocketProvider>
       <div className="flex min-h-screen flex-col bg-background">
