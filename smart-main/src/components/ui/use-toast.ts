@@ -1,6 +1,6 @@
 import * as React from "react"
 
-import { toast as sonnerToast } from "@/components/ui/sonner"
+import { toast } from "sonner"
 
 interface ToastActionElement<T> {
   label: React.ReactNode
@@ -29,7 +29,7 @@ type Action = typeof ACTIONS[keyof typeof ACTIONS]
 
 const useToast = () => {
   return {
-    toast: sonnerToast,
+    toast,
   }
 }
 

@@ -42,10 +42,13 @@ export type LogStatus = "authorized" | "denied";
 export type Log = {
   id: string;
   name: string;
-  studentId: string;
+  studentId: string | null;
   timestamp: string;
   location: string;
   status: LogStatus;
   photoUrl: string;
+  userId?: string | null;
+  method?: string;
+  reason?: string;
 };
 

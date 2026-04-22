@@ -4,6 +4,8 @@ const DEFAULT_API = typeof window === 'undefined'
   ? process.env.NEXT_PUBLIC_API_BASE || 'http://localhost:5000/api'
   : (process.env.NEXT_PUBLIC_API_BASE || 'http://localhost:5000/api');
 
+console.log('API baseURL loaded:', DEFAULT_API);
+
 export const api = axios.create({
   baseURL: DEFAULT_API,
   timeout: 8_000,

@@ -3,6 +3,7 @@
 import { Badge } from "@/components/ui/badge";
 import { DataTable } from "@/components/ui/data-table";
 import { useSocket } from "@/context/SocketProvider";
+import { useAlerts } from "@/hooks/api/use-alerts";
 import { Alert } from "@/types/api";
 import { format } from "date-fns";
 import { MapPin } from "lucide-react";
@@ -50,18 +51,32 @@ const columns = [
 
 export default function AlertsPage() {
   const { alerts, isConnected } = useSocket();
+  const alertsQuery = useAlerts();
+
+  const error = alertsQuery.error;
+  const tableData = alerts.length > 0 ? alerts : (alertsQuery.data || []);
+  const isTableLoading = alertsQuery.isLoading;
 
   return (
-    <div className="space-y-4 p-6">
+    <div className="space-y-4 p-6" suppressHydrationWarning>
       <div>
         <h1 className="text-3xl font-bold tracking-tight">Security Alerts</h1>
-        <p className="text-muted-foreground">Live alerts via WebSocket {isConnected ? '(LIVE)' : '(Disconnected)'}</p>
+        <p className="text-muted-foreground flex flex-wrap items-center gap-2">
+          {alerts.length > 0 ? 'Live (Socket)' : 'REST fallback'} {isConnected ? '(Connected)' : '(Disconnected)'} | {alertsQuery.data?.length || 0} total
+          {error && (
+            <span className="text-destructive text-xs bg-destructive/10 px-2 py-1 rounded-full">
+              Error: {error.message}
+            </span>
+          )}
+        </p>
       </div>
-      <DataTable
-        columns={columns}
-        data={alerts}
-        isLoading={!isConnected || alerts.length === 0}
-      />
+      <div suppressHydrationWarning>
+        <DataTable
+          columns={columns}
+          data={tableData}
+          isLoading={isTableLoading}
+        />
+      </div>
     </div>
   );
 }

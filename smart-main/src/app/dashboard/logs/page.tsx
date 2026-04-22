@@ -8,6 +8,7 @@ import { DataTable } from "@/components/ui/data-table";
 import { Avatar, AvatarFallback, AvatarImage } from "@/components/ui/avatar";
 import { AlertCircle, UserCheck } from "lucide-react";
 import { useSocket } from "@/context/SocketProvider";
+import { useLogs } from "@/hooks/api/use-logs";
 import { useToast } from "@/components/ui/use-toast";
 import { Log } from "@/types/api";
 import { format } from "date-fns";
@@ -23,10 +24,13 @@ const columns = [
       </Avatar>
     ),
   },
+
   {
+    id: "name",
     accessorKey: "name",
     header: "Name",
   },
+
   {
     accessorKey: "studentId",
     header: "ID",
@@ -62,34 +66,61 @@ const columns = [
 export default function LogsPage() {
   const queryClient = useQueryClient();
   const { logs, isConnected } = useSocket();
+  const logsQuery = useLogs();
   const { toast: showToast } = useToast();
 
-  useEffect(() => {
-    // Load initial logs with polling, then rely on WS
-    // Removed broken queryFn - rely on socket only
-  }, []);
+  const error = logsQuery.error;
+  const tableData = logs.length > 0 ? logs : (logsQuery.data || []);
+  const isTableLoading = logsQuery.isLoading;
 
+  const { socket } = useSocket();
   const addDeniedLogMutation = useMutation({
-    mutationFn: () => {
-      // Trigger server-side denied log via socket or API
-      return new Promise((resolve) => setTimeout(resolve, 500));
+    mutationFn: async () => {
+      if (!socket?.connected) {
+        throw new Error('Socket not connected');
+      }
+      console.log('Simulate button clicked, emitting simulate-unknown-person');
+      return new Promise((resolve, reject) => {
+        socket.timeout(3000).emit('simulate-unknown-person', {
+          name: 'Unknown Person',
+          studentId: null,
+          location: 'North Gate',
+          photoUrl: 'https://images.unsplash.com/photo-1507003211169-0a1dd7228f2d?ixlib=rb-4.0.3&auto=format&fit=crop&w=100&h=100&q=80',
+          timestamp: new Date().toISOString()
+        }, (err, log) => {
+          if (err) reject(err);
+          else resolve(log);
+        });
+      });
     },
-    onSuccess: () => {
+    onSuccess: (log) => {
       showToast({
-        title: "Unauthorized Access Detected",
-        description: "Unknown person at North Gate - Alert dispatched",
+        title: "Unauthorized Access Simulated",
+        description: `${log.name} denied at ${log.location}`,
+        variant: "destructive",
+      });
+    },
+    onError: (error) => {
+      showToast({
+        title: "Simulation Failed",
+        description: error.message || "Check backend connection",
         variant: "destructive",
       });
     },
   });
 
   return (
-    <div className="space-y-4 p-6">
+    <div className="space-y-4 p-6" suppressHydrationWarning>
       <div className="flex items-center justify-between">
         <div>
           <h1 className="text-3xl font-bold tracking-tight">Live Access Logs</h1>
-          <p className="text-muted-foreground">
-            Real-time entry/exit records via WebSocket {isConnected && '(LIVE)'}
+          <p className="text-muted-foreground flex flex-wrap items-center gap-2">
+            {logs.length > 0 ? 'Live (Socket)' : 'REST fallback'} {isConnected ? '(Connected)' : '(Disconnected)'} | {logsQuery.data?.length || 0} total | Real-time entry/exit records
+            {error && (
+              <span className="text-destructive text-xs bg-destructive/10 px-2 py-1 rounded-full">
+                Error: {error.message}
+              </span>
+            )}
           </p>
         </div>
         <Button 
@@ -99,13 +130,16 @@ export default function LogsPage() {
         >
           {addDeniedLogMutation.isPending ? "Simulating..." : "🚨 Simulate Unknown Person"}
         </Button>
+        
       </div>
       
-      <DataTable
-        columns={columns}
-        data={logs}
-        isLoading={!isConnected || logs.length === 0}
-      />
+      <div suppressHydrationWarning>
+        <DataTable
+          columns={columns}
+          data={tableData}
+          isLoading={isTableLoading}
+        />
+      </div>
     </div>
   );
 }

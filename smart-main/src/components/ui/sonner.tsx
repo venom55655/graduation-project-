@@ -1,6 +1,6 @@
 "use client"
 
-import { Sonner } from 'sonner'
+import { Sonner } from 'sonner' 
 
 export const SonnerToaster = () => (
   <Sonner

@@ -113,13 +113,11 @@ export function DataTable<TData, TValue>({
             className="max-w-sm"
           />
           <DropdownMenu>
-            <DropdownMenuTrigger asChild>
-              <Button variant="outline" size="sm" className="ml-auto hidden h-8 lg:flex">
-                <ChevronDown className="ml-2 h-4 w-4" />
-                {Object.keys(columnVisibility).length
-                  ? `Columns: ${Object.values(columnVisibility).filter(Boolean).length}`
-                  : "All columns shown"}
-              </Button>
+            <DropdownMenuTrigger className="ml-auto hidden h-8 lg:flex items-center gap-2 px-2 py-1 text-sm">
+              <ChevronDown className="ml-2 h-4 w-4" />
+              {Object.keys(columnVisibility).length
+                ? `Columns: ${Object.values(columnVisibility).filter(Boolean).length}`
+                : "All columns shown"}
             </DropdownMenuTrigger>
             <DropdownMenuContent align="end">
               {table

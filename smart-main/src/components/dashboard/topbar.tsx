@@ -1,4 +1,4 @@
-"use client";
+ "use client";
 
 import { useState } from "react";
 import { Bell, Shield, LogOut } from "lucide-react";
@@ -32,15 +32,19 @@ export function Topbar() {
       </div>
       <div className="flex items-center gap-2 lg:ml-auto">
         <Popover>
-          <PopoverTrigger asChild>
-            <Button variant="ghost" size="sm" className="relative h-9 w-9 p-0">
-              <Bell className="h-4 w-4" />
+          <PopoverTrigger>
+
+            <div 
+              className="relative inline-flex h-9 w-9 items-center justify-center rounded-md p-0 text-sm font-medium ring-offset-background transition-colors hover:bg-muted hover:text-foreground focus:outline-none focus:ring-2 focus:ring-ring focus:ring-offset-2 disabled:opacity-50 disabled:pointer-events-none data-[state=pressed]:bg-accent data-[state=open]:bg-accent"
+              role="button" 
+              tabIndex={0}>
+              <Bell className="h-4 w-4 shrink-0" />
               {unreadNotifications > 0 && (
-                <span className="absolute -right-1 -top-1 flex h-5 w-5 items-center justify-center rounded-full bg-destructive text-xs font-bold">
+                <span className="absolute right-0 top-0 flex h-5 w-5 shrink-0 items-center justify-center rounded-full bg-destructive text-xs font-bold ring-2 ring-background">
                   {unreadNotifications > 99 ? '99+' : unreadNotifications}
                 </span>
               )}
-            </Button>
+            </div>
           </PopoverTrigger>
           <PopoverContent className="w-80">
             <div className="grid gap-2">
@@ -63,4 +67,4 @@ export function Topbar() {
       </div>
     </div>
   );
-}
+} 
