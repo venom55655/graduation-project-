@@ -9,10 +9,13 @@ import { SheetClose } from "@/components/ui/sheet";
 
 const navItems = [
   { href: "/dashboard", label: "Overview", icon: Activity },
+  { href: "/dashboard/live-monitoring", label: "Live Monitoring", icon: Shield },
   { href: "/dashboard/logs", label: "Live Logs", icon: Shield },
   { href: "/dashboard/alerts", label: "Alerts", icon: AlertCircle },
   { href: "/dashboard/users", label: "Users", icon: Users },
+  { href: "/dashboard/blacklist", label: "Blacklist", icon: AlertCircle },
   { href: "/dashboard/analytics", label: "Analytics", icon: BarChart3 },
+  { href: "/dashboard/settings", label: "Settings", icon: ChevronRight },
 ];
 
 interface CollapsibleSidebarProps {

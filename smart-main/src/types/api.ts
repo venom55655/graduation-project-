@@ -12,6 +12,8 @@ export type Alert = {
 
 export type UserRole = "Admin" | "Operator" | "Viewer";
 
+export type PersonType = "student" | "professor" | "assistant" | "worker" | "vip";
+
 export type User = {
   id: string;
   name: string;

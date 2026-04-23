@@ -8,6 +8,11 @@ import { Badge } from "@/components/ui/badge";
 import { Skeleton } from "@/components/ui/skeleton";
 import { Progress } from "@/components/ui/progress";
 import { makeStats } from "@/lib/mock";
+import LiveStatusCards from "@/components/dashboard/LiveStatusCards";
+import LiveActivityFeed from "@/components/dashboard/LiveActivityFeed";
+import AlertsPanel from "@/components/dashboard/AlertsPanel";
+import PersonRecognition from "@/components/dashboard/PersonRecognition";
+import CameraGrid from "@/components/dashboard/CameraGrid";
 import { useTheme } from "next-themes";
 import { RefreshCw } from "lucide-react";
 
@@ -57,32 +62,38 @@ export default function DashboardOverview() {
         </Button>
       </div>
 
-      <div className="grid grid-cols-1 md:grid-cols-2 lg:grid-cols-4 gap-6">
-        <StatCard
-          title="Total Students"
-          value={stats.totalStudents.toLocaleString()}
-          description="Enrolled students"
-        />
-        <StatCard
-          title="Active Cameras"
-          value={stats.activeCameras}
-          change="2"
-        />
-        <StatCard
-          title="Today's Entries"
-          value={stats.series[stats.series.length - 1]?.accessEvents || 0}
-          change="12%"
-        />
-        <StatCard
-          title="Open Alerts"
-          value={stats.securityAlerts}
-          description={
-            <Badge variant={stats.systemStatus === 'Critical' ? 'destructive' : stats.systemStatus === 'Degraded' ? 'secondary' : 'default'}>
-              {stats.systemStatus}
-            </Badge>
-          }
-        />
+      <LiveStatusCards />
+
+      <div className="grid grid-cols-1 lg:grid-cols-3 gap-6">
+        <div className="lg:col-span-2 space-y-4">
+          <Card>
+            <CardHeader>
+              <CardTitle>Last Hour Activity</CardTitle>
+            </CardHeader>
+            <CardContent>
+              <ResponsiveContainer width="100%" height={300}>
+                <LineChart data={stats.series}>
+                  <CartesianGrid strokeDasharray="3 3" />
+                  <XAxis dataKey="time" />
+                  <YAxis />
+                  <Tooltip />
+                  <Line type="monotone" dataKey="accessEvents" stroke="#3b82f6" name="Access Events" />
+                  <Line type="monotone" dataKey="alerts" stroke="#ef4444" name="Alerts" />
+                </LineChart>
+              </ResponsiveContainer>
+            </CardContent>
+          </Card>
+
+          <LiveActivityFeed />
+        </div>
+
+        <div className="space-y-4">
+          <AlertsPanel />
+          <PersonRecognition />
+        </div>
       </div>
+
+      <CameraGrid />
 
       <div className="grid grid-cols-1 lg:grid-cols-2 gap-6">
         <Card>
