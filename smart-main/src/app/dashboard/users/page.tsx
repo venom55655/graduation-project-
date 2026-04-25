@@ -4,10 +4,13 @@ import { useQuery } from "@tanstack/react-query";
 import { Badge } from "@/components/ui/badge";
 import { DataTable } from "@/components/ui/data-table";
 import { Avatar, AvatarFallback, AvatarImage } from "@/components/ui/avatar";
+import { Button } from "@/components/ui/button";
 import { makeUsers } from "@/lib/mock";
 import { User } from "@/types/api";
 import { format } from "date-fns";
-import { User as UserIcon } from "lucide-react";
+import { Settings } from "lucide-react";
+import Link from "next/link";
+import { useAuth } from "@/hooks/use-auth";
 
 const columns = [
   {
@@ -47,6 +50,8 @@ const columns = [
 ];
 
 export default function UsersPage() {
+  const { userRole } = useAuth();
+  const canManage = userRole === 'admin' || userRole === 'operator';
   const usersQuery = useQuery({
     queryKey: ["users"],
     queryFn: makeUsers,
@@ -55,9 +60,19 @@ export default function UsersPage() {
 
   return (
     <div className="space-y-4 p-6">
-      <div>
-        <h1 className="text-3xl font-bold tracking-tight">Access Control Users</h1>
-        <p className="text-muted-foreground">Security team and authorized personnel</p>
+      <div className="flex items-center justify-between">
+        <div>
+          <h1 className="text-3xl font-bold tracking-tight">Access Control Users</h1>
+          <p className="text-muted-foreground">Security team and authorized personnel</p>
+        </div>
+        {canManage && (
+          <Link href="/dashboard/users/manage">
+            <Button variant="outline" className="gap-2">
+              <Settings className="h-4 w-4" />
+              Manage Users
+            </Button>
+          </Link>
+        )}
       </div>
       <DataTable
         columns={columns}

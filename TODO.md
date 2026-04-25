@@ -1,19 +1,27 @@
-# Create Superuser Mechanism (Better Than Demo)
+# User Management Implementation TODO
 
-## Plan Approved
+## Backend Changes
+- [x] Add `updateMember` to `members.service.js`
+- [x] Add `updateMember` to `members.controller.js`
+- [x] Add `PUT /:id` route to `members.routes.js`
+- [x] Add `updatePerson` to `people.service.js`
+- [x] Add `updatePerson` to `people.controller.js`
+- [x] Add `PUT /:id` route to `people.routes.js`
+- [x] Add `history` array to `mockDB.js`
+- [x] Create `history.service.js` with `addHistory`, `getHistory`
+- [x] Create `history.controller.js` with `getHistory`
+- [x] Create `history.routes.js` with GET endpoint
+- [x] Register history routes in `server.js`
+- [x] Update members/people create/update/delete to log history
 
-### Steps:
+## Frontend Changes
+- [x] Create `/dashboard/users/manage/page.tsx` with Members, People, History tabs
+- [x] Update `/dashboard/users/page.tsx` with "Manage Users" button (admin/operator only)
+- [x] Clean up `/dashboard/settings/page.tsx` (remove member/people management)
+- [x] Test and verify
 
-1. **Create `scripts/create-superuser.js`** — Interactive CLI to create superuser ✅
-2. **Upgrade `auth.service.js`** — Real JWT + bcrypt authentication ✅
-3. **Update `mockDB.js`** — Hashed passwords + `createMockUser` helper ✅
-4. **Update `server.js`** — Env-based DB mode switch (`USE_MOCK_DB`) ✅
-5. **Update `package.json`** — Add `create:superuser` script ✅
-6. **Update `login/page.tsx`** — Remove demo credential advertisement ✅
-7. **Update `seed.js`** — Passwords already hashed via Mongoose hook ✅
-8. **Update `lib/auth.ts`** — Support JWT token parsing in frontend ✅
-
----
-
-**Status: Complete ✅**
-
+## Summary
+- **Manage Users page**: `/dashboard/users/manage` — Full CRUD for members and people (students, professors, assistants, workers, VIPs) with edit inline in tables. History tab shows audit trail.
+- **Users page**: `/dashboard/users` — Added "Manage Users" button visible only to admin/operator roles.
+- **Settings page**: `/dashboard/settings` — Simplified to theme toggle, user management link, and logout.
+- **Backend APIs**: `PUT /api/members/:id`, `PUT /api/people/:id`, `GET /api/history` with audit logging on all mutations.
