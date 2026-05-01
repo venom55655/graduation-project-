@@ -38,10 +38,16 @@ const columns = [
       </div>
     ),
   },
-  {
+{
     accessorKey: "timestamp",
     header: "Time",
-    cell: ({ row }: { row: { original: any } }) => format(new Date(row.original.timestamp || row.original.createdAt), "HH:mm"),
+    cell: ({ row }: { row: { original: any } }) => {
+      const date = row.original.timestamp || row.original.createdAt;
+      if (!date) return '--:--';
+      const parsed = new Date(date);
+      if (isNaN(parsed.getTime())) return '--:--';
+      return format(parsed, "HH:mm");
+    },
   },
   {
     accessorKey: "userId",

@@ -1,27 +1,35 @@
-# User Management Implementation TODO
+# TODO: Replace mockDB with SQL Server Database
 
-## Backend Changes
-- [x] Add `updateMember` to `members.service.js`
-- [x] Add `updateMember` to `members.controller.js`
-- [x] Add `PUT /:id` route to `members.routes.js`
-- [x] Add `updatePerson` to `people.service.js`
-- [x] Add `updatePerson` to `people.controller.js`
-- [x] Add `PUT /:id` route to `people.routes.js`
-- [x] Add `history` array to `mockDB.js`
-- [x] Create `history.service.js` with `addHistory`, `getHistory`
-- [x] Create `history.controller.js` with `getHistory`
-- [x] Create `history.routes.js` with GET endpoint
-- [x] Register history routes in `server.js`
-- [x] Update members/people create/update/delete to log history
+## Status: IN PROGRESS
 
-## Frontend Changes
-- [x] Create `/dashboard/users/manage/page.tsx` with Members, People, History tabs
-- [x] Update `/dashboard/users/page.tsx` with "Manage Users" button (admin/operator only)
-- [x] Clean up `/dashboard/settings/page.tsx` (remove member/people management)
-- [x] Test and verify
+### Steps:
 
-## Summary
-- **Manage Users page**: `/dashboard/users/manage` — Full CRUD for members and people (students, professors, assistants, workers, VIPs) with edit inline in tables. History tab shows audit trail.
-- **Users page**: `/dashboard/users` — Added "Manage Users" button visible only to admin/operator roles.
-- **Settings page**: `/dashboard/settings` — Simplified to theme toggle, user management link, and logout.
-- **Backend APIs**: `PUT /api/members/:id`, `PUT /api/people/:id`, `GET /api/history` with audit logging on all mutations.
+- [x] 1. Analyze existing mockDB and SQL Server schema
+- [x] 2. Install mssql package
+- [x] 3. Update config/db.js with SQL Server connection
+- [x] 4. Update server.js to use SQL Server
+- [x] 5. Update user.service.js with SQL queries
+- [x] 6. Update log.service.js with SQL queries
+- [x] 7. Update alert.service.js with SQL queries
+- [x] 8. Update auth.service.js with SQL queries
+- [x] 9. Update members.service.js with SQL queries
+- [x] 10. Update accessEvent.service.js with SQL queries
+- [x] 11. Update people.service.js (keep in-memory)
+- [x] 12. Update socket.js to use SQL Server
+- [x] 13. Update controllers to use new services
+- [x] 14. Test the backend connection (may need SQL Server running)
+
+---
+
+**Connection Details:**
+- Server: localhost\SQLEXPRESS01
+- Database: smart_access_system
+- User: YOUSSEF
+- Trust Server Certificate: true
+
+**Plan:**
+1. Install `mssql` package
+2. Create SQL Server connection configuration
+3. Replace mockDB-based services with SQL Server queries
+4. Update server.js to use SQL Server instead of MongoDB/MockDB
+5. Test the connection
